@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscrição de Congressistas – V FGS CISREC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep:   #051c0e;
+    --green-mid:    #0c3d1a;
+    --green-vivid:  #18a84a;
+    --green-bright: #2ecc71;
+    --gold:         #f5c518;
+    --gold-warm:    #e8a000;
+    --white:        #ffffff;
+    --off-white:    #e8f5e9;
+    --prism-blue:   #4fc3f7;
+    --prism-orange: #ff6f00;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--green-deep);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 7rem 1.5rem 5rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 30%, rgba(24,168,74,.5) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 40% at 85% 65%, rgba(245,197,24,.2) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 45% at 15% 80%, rgba(79,195,247,.13) 0%, transparent 60%),
+      linear-gradient(160deg, #051c0e 0%, #0a3018 50%, #040f08 100%);
+    z-index: 0;
+  }
+  /* two prismatic streaks */
+  .streak {
+    position: absolute;
+    width: 200%;
+    height: 2.5px;
+    left: -50%;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(5px);
+  }
+  .streak-1 {
+    background: linear-gradient(90deg, transparent, var(--prism-blue), var(--gold), var(--green-bright), var(--prism-orange), transparent);
+    top: 38%; transform: rotate(-20deg); opacity: .65;
+  }
+  .streak-2 {
+    background: linear-gradient(90deg, transparent, var(--gold), var(--prism-blue), transparent);
+    top: 62%; transform: rotate(-20deg); opacity: .35;
+  }
+
+  .hero-logos {
+    position: absolute; top: 1.6rem; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 0 2rem; z-index: 3;
+  }
+  .logo-badge { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .logo-vfgs {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.1rem; font-weight: 900;
+    color: var(--gold); line-height: 1; letter-spacing: -.02em;
+  }
+  .logo-vfgs em { color: var(--white); font-style: normal; }
+  .logo-sub { font-size: .58rem; font-weight: 600; color: rgba(255,255,255,.7); line-height: 1.3; }
+  .logo-cisrec {
+    display: flex; align-items: center; gap: .45rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.45rem; font-weight: 700; color: var(--white); letter-spacing: .06em;
+  }
+  .cisrec-diamond {
+    width: 32px; height: 32px; position: relative; flex-shrink: 0;
+  }
+  .cisrec-diamond::before, .cisrec-diamond::after {
+    content: ''; position: absolute; inset: 3px;
+    border: 2px solid var(--gold); transform: rotate(45deg);
+  }
+  .cisrec-diamond::after { transform: rotate(0deg); opacity: .35; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(245,197,24,.12);
+    border: 1px solid rgba(245,197,24,.35);
+    border-radius: 100px;
+    padding: .35rem 1rem;
+    font-size: .75rem; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 8.5vw, 7rem);
+    font-weight: 900; line-height: .9;
+    letter-spacing: -.025em; margin-bottom: .5rem;
+  }
+  .hero-title .line-small {
+    display: block; font-size: .55em; font-weight: 700;
+    color: rgba(255,255,255,.85); letter-spacing: -.01em;
+  }
+  .hero-title .line-voce {
+    display: block;
+    background: linear-gradient(100deg, #fff 25%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem; line-height: 1.65;
+    color: rgba(255,255,255,.7); margin: 1.5rem auto 2rem;
+    max-width: 560px;
+  }
+  .hero-subtitle strong { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: .6rem 1.2rem;
+    justify-content: center; margin-bottom: 2.5rem;
+  }
+  .pill {
+    display: flex; align-items: center; gap: .4rem;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(245,197,24,.25); border-radius: 100px;
+    padding: .4rem .95rem;
+    font-size: .8rem; font-weight: 600; color: var(--off-white);
+    backdrop-filter: blur(10px);
+  }
+  .pill svg { color: var(--gold); flex-shrink: 0; }
+
+  .btn-hero {
+    display: inline-flex; align-items: center; gap: .65rem;
+    background: linear-gradient(135deg, var(--gold-warm), var(--gold));
+    color: var(--green-deep);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 900;
+    letter-spacing: .07em; text-transform: uppercase;
+    padding: 1.05rem 2.6rem; border-radius: 4px;
+    text-decoration: none;
+    box-shadow: 0 0 36px rgba(245,197,24,.45), 0 4px 20px rgba(0,0,0,.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 56px rgba(245,197,24,.65), 0 8px 28px rgba(0,0,0,.5);
+  }
+
+  /* ── DIVIDER ─────────────────────────────────────────── */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,197,24,.35), transparent);
+  }
+
+  /* ── SECTIONS ────────────────────────────────────────── */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 5rem 1.5rem; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold);
+    border-left: 3px solid var(--gold);
+    padding-left: .7rem; margin-bottom: 1.2rem;
+  }
+  .sec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900; line-height: .98; letter-spacing: -.015em;
+    color: var(--white); margin-bottom: 1.1rem;
+  }
+  .sec-body {
+    font-size: 1rem; line-height: 1.8;
+    color: rgba(255,255,255,.7); max-width: 660px;
+  }
+
+  /* ── CONGRESSISTA SECTION ────────────────────────────── */
+  .congresso-wrap {
+    background: linear-gradient(135deg, rgba(24,168,74,.1) 0%, rgba(245,197,24,.06) 100%);
+    border-top: 1px solid rgba(24,168,74,.2);
+    border-bottom: 1px solid rgba(24,168,74,.2);
+  }
+  .congresso-inner {
+    max-width: 1080px; margin: 0 auto;
+    padding: 5rem 1.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  @media (max-width: 720px) { .congresso-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .quem-lista { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: .85rem; }
+  .quem-lista li {
+    display: flex; align-items: flex-start; gap: .85rem;
+    font-size: .97rem; color: rgba(255,255,255,.8); line-height: 1.55;
+  }
+  .quem-lista li .dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-vivid), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: .15rem;
+    font-size: .6rem; color: var(--green-deep); font-weight: 900;
+  }
+
+  /* benefit cards */
+  .benefit-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .benefit-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(24,168,74,.22);
+    border-radius: 8px; padding: 1.4rem 1.2rem;
+    position: relative; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .benefit-card:hover { border-color: rgba(245,197,24,.45); transform: translateY(-2px); }
+  .benefit-card::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 2.5px;
+    background: linear-gradient(90deg, var(--green-vivid), var(--gold));
+  }
+  .benefit-icon { font-size: 1.6rem; margin-bottom: .6rem; }
+  .benefit-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: .3rem;
+  }
+  .benefit-desc { font-size: .78rem; color: rgba(255,255,255,.55); line-height: 1.5; }
+
+  /* ── FORMULÁRIO / INSCRIÇÃO ──────────────────────────── */
+  .form-section {
+    background: var(--green-deep);
+    position: relative; overflow: hidden;
+  }
+  .form-section::before {
+    content: ''; position: absolute;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,197,24,.09), transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .form-section::after {
+    content: ''; position: absolute;
+    width: 200%; height: 2px; left: -50%; top: 0;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--prism-blue), transparent);
+    opacity: .3;
+  }
+  .form-inner {
+    position: relative; z-index: 1;
+    max-width: 680px; margin: 0 auto;
+    padding: 5.5rem 1.5rem 6rem;
+    text-align: center;
+  }
+  .form-inner .eyebrow { border-left-color: var(--gold); }
+  .form-inner .sec-title { margin-bottom: .6rem; }
+  .form-inner .sec-body { margin: 0 auto 2.8rem; text-align: center; }
+
+  /* badge "congressista" */
+  .badge-congressista {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: linear-gradient(135deg, rgba(245,197,24,.18), rgba(24,168,74,.15));
+    border: 1px solid rgba(245,197,24,.4);
+    border-radius: 6px; padding: .7rem 1.4rem;
+    font-size: .82rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+
+  /* simulated form fields */
+  .form-fields {
+    display: flex; flex-direction: column; gap: 1rem;
+    text-align: left; margin-bottom: 1.8rem;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 540px) { .field-row { grid-template-columns: 1fr; } }
+
+  .field-group { display: flex; flex-direction: column; gap: .4rem; }
+  .field-group label {
+    font-size: .75rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+  }
+  .field-group input, .field-group select {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(24,168,74,.3);
+    border-radius: 5px; padding: .75rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: .92rem; color: var(--white);
+    outline: none; transition: border-color .2s, background .2s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field-group input::placeholder { color: rgba(255,255,255,.3); }
+  .field-group input:focus, .field-group select:focus {
+    border-color: var(--gold); background: rgba(255,255,255,.09);
+  }
+  .field-group select option { background: #0c3d1a; color: var(--white); }
+
+  .btn-inscricao-form {
+    display: flex; align-items: center; justify-content: center; gap: .7rem;
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold-warm), var(--gold));
+    color: var(--green-deep);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.35rem; font-weight: 900;
+    letter-spacing: .07em; text-transform: uppercase;
+    padding: 1.1rem 2rem; border-radius: 5px;
+    border: none; cursor: pointer; text-decoration: none;
+    box-shadow: 0 0 40px rgba(245,197,24,.4), 0 4px 20px rgba(0,0,0,.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-inscricao-form:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px rgba(245,197,24,.6), 0 8px 28px rgba(0,0,0,.5);
+  }
+
+  .form-obs {
+    font-size: .76rem; color: rgba(255,255,255,.4);
+    margin-top: 1rem; line-height: 1.6;
+  }
+
+  /* ── LOCAL ──────────────────────────────────────────── */
+  .local-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start;
+  }
+  @media (max-width: 700px) { .local-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .info-row { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1.4rem; }
+  .info-item {}
+  .info-lbl {
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .3rem;
+  }
+  .info-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--white); line-height: 1.15;
+  }
+  .info-val small {
+    display: block; font-family: 'Inter', sans-serif;
+    font-size: .82rem; font-weight: 400;
+    color: rgba(255,255,255,.5); margin-top: .15rem;
+  }
+
+  .map-placeholder {
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(24,168,74,.25);
+    background: rgba(255,255,255,.03);
+    height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: .75rem;
+    color: rgba(255,255,255,.35); font-size: .85rem; text-align: center;
+    padding: 1.5rem;
+  }
+  .map-placeholder svg { opacity: .4; }
+  .map-link {
+    display: inline-flex; align-items: center; gap: .4rem;
+    color: var(--gold); font-size: .8rem; font-weight: 700;
+    text-decoration: none; letter-spacing: .04em;
+    margin-top: .5rem; opacity: .9;
+  }
+  .map-link:hover { text-decoration: underline; }
+
+  /* ── CONTACT BAR ────────────────────────────────────── */
+  .contact-bar {
+    background: rgba(245,197,24,.07);
+    border-top: 1px solid rgba(245,197,24,.15);
+    padding: 1.5rem; text-align: center;
+  }
+  .contact-bar p {
+    font-size: .82rem; color: rgba(255,255,255,.55); line-height: 1.7;
+  }
+  .contact-bar a {
+    color: var(--gold); font-weight: 700; text-decoration: none;
+  }
+  .contact-bar a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    padding: 2rem 1.5rem; text-align: center;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  footer p { font-size: .75rem; color: rgba(255,255,255,.3); line-height: 1.75; }
+  footer strong { color: rgba(255,255,255,.55); font-weight: 600; }
+
+  @media (max-width: 480px) {
+    .hero-logos { padding: 0 1rem; }
+    .logo-vfgs { font-size: 1.55rem; }
+    .btn-hero { font-size: 1.05rem; padding: .9rem 1.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="streak streak-1"></div>
+  <div class="streak streak-2"></div>
+
+  <div class="hero-logos">
+    <div class="logo-badge">
+      <div class="logo-vfgs"><em>V</em>FGS<span style="color:var(--gold-warm)"> ✓</span></div>
+      <div class="logo-sub">5ª Feira de Gestão e<br>Serviços – CISREC</div>
+    </div>
+    <div class="logo-cisrec">
+      <div class="cisrec-diamond"></div>
+      CISREC
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+      Inscrições abertas para congressistas
+    </div>
+    <h1 class="hero-title">
+      <span class="line-small">O Futuro é</span>
+      <span class="line-voce">VOCÊ</span>
+    </h1>
+    <p class="hero-subtitle">
+      Faça sua inscrição como <strong>congressista</strong> e participe dos dois dias mais transformadores da gestão pública de Minas Gerais.
+    </p>
+
+    <div class="hero-pills">
+      <div class="pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        26 e 27 de Agosto, 2026
+      </div>
+      <div class="pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Vespasiano – MG
+      </div>
+      <div class="pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Para congressistas
+      </div>
+    </div>
+
+    <a href="#inscricao" class="btn-hero">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      Quero me inscrever como congressista
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ SOBRE ════════════════════════════════════════════════════ -->
+<div class="wrap" id="sobre">
+  <div class="eyebrow">Sobre o evento</div>
+  <h2 class="sec-title">O maior fórum de gestão<br>pública de Minas Gerais</h2>
+  <p class="sec-body">
+    A V Feira de Gestão e Serviços reúne gestores municipais, especialistas e autoridades em dois dias intensos de palestras, networking e inovação voltados ao setor público. É o espaço onde o futuro da administração municipal é debatido, construído e vivenciado.
+  </p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ CONGRESSISTA ══════════════════════════════════════════════ -->
+<div class="congresso-wrap" id="congressista">
+  <div class="congresso-inner">
+
+    <div>
+      <div class="eyebrow">Inscrição para congressistas</div>
+      <h2 class="sec-title">Este evento<br>é para você</h2>
+      <p class="sec-body">A inscrição como congressista é destinada a profissionais e lideranças do setor público e áreas correlatas. Confira se o seu perfil se encaixa:</p>
+
+      <ul class="quem-lista">
+        <li>
+          <span class="dot">✓</span>
+          Gestores e servidores municipais
+        </li>
+        <li>
+          <span class="dot">✓</span>
+          Secretários, diretores e assessores de prefeituras
+        </li>
+        <li>
+          <span class="dot">✓</span>
+          Vereadores e lideranças políticas regionais
+        </li>
+        <li>
+          <span class="dot">✓</span>
+          Consultores e especialistas em gestão pública
+        </li>
+        <li>
+          <span class="dot">✓</span>
+          Empresas e prestadores de serviços ao setor público
+        </li>
+        <li>
+          <span class="dot">✓</span>
+          Estudantes e pesquisadores de administração pública
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="eyebrow">O que o congressista ganha</div>
+      <h2 class="sec-title" style="margin-bottom:1.5rem;">Sua experiência<br>completa</h2>
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🎤</div>
+          <div class="benefit-title">Palestras</div>
+          <div class="benefit-desc">Especialistas e autoridades com conteúdo exclusivo para o setor público.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🤝</div>
+          <div class="benefit-title">Networking</div>
+          <div class="benefit-desc">Conexão direta com gestores e parceiros de todo o estado.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">💡</div>
+          <div class="benefit-title">Inovação</div>
+          <div class="benefit-desc">Soluções e tendências para modernizar a administração municipal.</div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📋</div>
+          <div class="benefit-title">Certificado</div>
+          <div class="benefit-desc">Certificado de participação para os congressistas inscritos.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ FORMULÁRIO DE INSCRIÇÃO ═══════════════════════════════════ -->
+<section class="form-section" id="inscricao">
+  <div class="form-inner">
+
+    <div class="eyebrow">Garanta sua vaga</div>
+    <h2 class="sec-title">Inscrição do<br>Congressista</h2>
+
+    <div class="badge-congressista">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Vagas limitadas — V FGS 2026
+    </div>
+
+    <p class="sec-body">Preencha os dados abaixo para confirmar sua participação como congressista na V Feira de Gestão e Serviços.</p>
+
+    <div class="form-fields" style="margin-top:2rem;">
+      <div class="field-row">
+        <div class="field-group">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome">
+        </div>
+        <div class="field-group">
+          <label>CPF</label>
+          <input type="text" placeholder="000.000.000-00">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>E-mail</label>
+          <input type="email" placeholder="seu@email.com">
+        </div>
+        <div class="field-group">
+          <label>WhatsApp</label>
+          <input type="tel" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label>Cargo / Função</label>
+          <input type="text" placeholder="Ex: Secretário Municipal">
+        </div>
+        <div class="field-group">
+          <label>Município</label>
+          <input type="text" placeholder="Sua cidade – MG">
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Área de atuação</label>
+        <select>
+          <option value="" disabled selected>Selecione sua área</option>
+          <option>Gestão e Administração Pública</option>
+          <option>Saúde</option>
+          <option>Educação</option>
+          <option>Infraestrutura e Obras</option>
+          <option>Finanças e Tributação</option>
+          <option>Tecnologia e Inovação</option>
+          <option>Empresa / Prestador de Serviços</option>
+          <option>Acadêmico / Pesquisador</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    </div>
+
+    <a href="#" class="btn-inscricao-form">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      Confirmar inscrição como congressista
+    </a>
+
+    <p class="form-obs">
+      Ao enviar, você confirma que leu e aceita os termos de participação.<br>
+      Em caso de dúvidas, entre em contato: <strong style="color:rgba(255,255,255,.6);">(33) 98844-1812</strong>
+    </p>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ LOCAL ═════════════════════════════════════════════════════ -->
+<div class="wrap" id="local">
+  <div class="local-grid">
+    <div>
+      <div class="eyebrow">Local e data</div>
+      <h2 class="sec-title">Onde<br>acontece</h2>
+      <div class="info-row">
+        <div class="info-item">
+          <div class="info-lbl">Data</div>
+          <div class="info-val">26 e 27 de Agosto<small>2026 · dois dias de evento</small></div>
+        </div>
+        <div class="info-item">
+          <div class="info-lbl">Local</div>
+          <div class="info-val">Centro de Convenções<br>Risoleta Neves<small>Vespasiano, Minas Gerais</small></div>
+        </div>
+        <div class="info-item">
+          <div class="info-lbl">Realização</div>
+          <div class="info-val">CISREC<small>Consórcio Intermunicipal</small></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-placeholder">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Centro de Convenções<br>Risoleta Neves<br>Vespasiano – MG</span>
+        <a href="https://maps.google.com/?q=Centro+de+Convencoes+Risoleta+Neves+Vespasiano+MG" target="_blank" rel="noopener" class="map-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ver no Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT BAR ════════════════════════════════════════════════ -->
+<div class="contact-bar">
+  <p>
+    Interesse em <strong style="color:var(--gold);">patrocínio ou cotas de exposição</strong>? Fale com a equipe CISREC:<br>
+    <a href="https://wa.me/5533988441812">📞 (33) 98844-1812</a> – Elizângela
+  </p>
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <p>
+    <strong>V FGS – 5ª Feira de Gestão e Serviços CISREC</strong><br>
+    26 e 27 de Agosto de 2026 · Centro de Convenções Risoleta Neves, Vespasiano – MG<br>
+    Realização: <strong>CISREC</strong> · Contato: (33) 98844-1812
+  </p>
+</footer>
+
+</body>
+</html>
